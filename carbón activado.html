@@ -1,0 +1,101 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Receta: Carbón Activado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#f59e0b;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#071021 0%,#0b1220 100%);
+      color:#e6eef8;display:flex;align-items:flex-start;justify-content:center;padding:20px
+    }
+    .wrap{width:100%;max-width:720px}
+    .card{background:linear-gradient(180deg,var(--card),#061021);border-radius:14px;padding:20px;box-shadow:0 8px 30px rgba(2,6,23,0.7);backdrop-filter:blur(6px);overflow:auto}
+    header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffb86b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#061021;font-size:20px;flex-shrink:0}
+    h1{margin:0;font-size:20px;word-break:break-word}
+    p.lead{margin:6px 0 18px;color:var(--muted);font-size:14px;word-break:break-word}
+
+    .section{background:var(--glass);padding:14px;border-radius:10px;margin-bottom:12px;overflow:visible}
+    .section h2{margin:0 0 8px;font-size:16px}
+    ul.ingredients{list-style:none;padding:0;margin:0}
+    ul.ingredients li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.03);font-size:15px;white-space:normal}
+
+    ol.steps{padding-left:18px;margin:0}
+    ol.steps li{margin:8px 0;padding:10px;background:rgba(255,255,255,0.02);border-radius:8px;white-space:normal}
+
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ffb86b);border:0;color:#061021}
+
+    footer{margin-top:12px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:420px){
+      .logo{width:48px;height:48px;font-size:18px}
+      h1{font-size:18px}
+      ul.ingredients li, ol.steps li{font-size:14px}
+    }
+
+    @media print{body{background:white;color:black} .card{box-shadow:none;background:white} .btn{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="article">
+      <header>
+        <div class="logo">C</div>
+        <div>
+          <h1 id="title">Receta: Carbón activado</h1>
+          <p class="lead">Sigue la receta y el proceso paso a paso para obtener tu propio carbón activado.</p>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="ingredientes">
+        <h2 id="ingredientes">Ingredientes / Materiales</h2>
+        <ul class="ingredients" id="ingredientsList">
+          <li>Carbón</li>
+          <li>Limón</li>
+          <li>Agua</li>
+          <li>Olla</li>
+          <li>Fuente</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="proceso">
+        <h2 id="proceso">Proceso</h2>
+        <ol class="steps" id="stepsList">
+          <li>Lavar bien el carbón hasta que al tocarlo no manche las manos.</li>
+          <li>Dejar secar 1 o 2 días.</li>
+          <li>Triturarlo ya seco.</li>
+          <li>Colocar en una olla el polvo de carbón y agregar jugo de limón.</li>
+          <li>Mezclar hasta que quede una consistencia pastosa.</li>
+          <li>Tapar la olla y dejar reposar por 24 horas.</li>
+          <li>Cocinar la mezcla por 1 hora o 1 hora y media aproximadamente, revolviendo.</li>
+          <li>¡Felicidades! Obtuviste carbón activado.</li>
+        </ol>
+      </section>
+
+      <div class="actions">
+        <button class="btn" onclick="toggleSteps()">Alternar ver/ocultar proceso</button>
+        <button class="btn primary" onclick="window.print()">Imprimir</button>
+      </div>
+
+      <footer>
+        <small>Diseñado para verse bien en móviles.</small>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    function toggleSteps(){
+      const sec = document.getElementById('proceso');
+      sec.style.display = sec.style.display === 'none' ? '' : 'none';
+    }
+  </script>
+</body>
+</html>
